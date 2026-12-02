@@ -412,7 +412,7 @@ class ReductionCost:
             else:
                 return 1.0, 1, 1, sieve_dim
         elif N is None:
-            N = floor(2 ** (0.2075 * beta))  # pick something
+            N = floor(2 ** RR(0.2075 * beta))  # pick something
 
         c0 = RR(N)
         c1 = RR(2 ** (RR(0.2075 * beta)))
@@ -851,7 +851,7 @@ class Kyber(ReductionCost):
             else:
                 return 1.0, 1, 1, beta
         elif N is None:
-            N = floor(2 ** (0.2075 * beta_))  # pick something
+            N = floor(2 ** RR(0.2075 * beta_))  # pick something
 
         c = N / floor(2 ** (0.2075 * beta_))
         return 1.1547, ceil(c) * self(beta, d), ceil(c) * floor(2 ** (0.2075 * beta_)), beta_
@@ -933,7 +933,7 @@ class GJ21(Kyber):
             else:
                 return 1.0, 1, 1, beta
         elif N is None:
-            N = floor(2 ** (0.2075 * sieve_dim))  # pick something
+            N = floor(2 ** RR(0.2075 * sieve_dim))  # pick something
 
         c0 = RR(N)
         c1 = RR(2 ** RR(0.2075 * sieve_dim))

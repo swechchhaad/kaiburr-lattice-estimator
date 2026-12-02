@@ -1,5 +1,5 @@
-from sage.all import oo, RR, sqrt
-from .nd import NoiseDistribution, stddevf, Binary, CenteredBinomial, DiscreteGaussian, SparseTernary, UniformMod, Ternary, TUniform
+from sage.all import oo
+from .nd import Kaiburr, stddevf, Binary, CenteredBinomial, DiscreteGaussian, SparseTernary, UniformMod, Ternary, TUniform
 from .lwe_parameters import LWEParameters
 from .ntru_parameters import NTRUParameters
 from .sis_parameters import SISParameters
@@ -274,7 +274,7 @@ Frodo1344 = LWEParameters(
 
 def _kaiburr_noise(t):
     """Pr[±2] = 2^-t, Pr[±1] = 1/4, Pr[0] = 1/2 - 2^-(t-1)."""
-    return NoiseDistribution(mean=0, stddev=RR(sqrt(0.5 + 2 ** (3 - t))), bounds=(-2, 2), is_Gaussian_like=True)
+    return Kaiburr(t)
 
 
 Kaiburr1792 = LWEParameters(

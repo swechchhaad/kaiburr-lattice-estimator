@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from collections import UserDict
 
-from sage.all import log, oo, round
+from sage.all import log, oo, round, RR
 
 
 # UserDict inherits from typing.MutableMapping
@@ -82,7 +82,7 @@ class Cost(UserDict):
                     else:
                         vv = self.val_map.get(k, "%8.3f") % v
                 else:
-                    vv = "%7s" % ("≈2^%.1f" % log(v, 2))
+                    vv = "%7s" % ("≈2^%.1f" % RR(log(v, 2)))
             except TypeError:  # strings and such
                 vv = "%8s" % v
             if compact is True:

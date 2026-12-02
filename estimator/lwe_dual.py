@@ -300,7 +300,8 @@ class DualHybrid:
         else:
             f = f_t
 
-        max_beta = max(min(params.m - zeta, max_beta_global), 40 + opt_step)
+        # block size is bounded by the dimension of the lattice, not the number of samples
+        max_beta = max(min(params.m + params.n - zeta, max_beta_global), 40 + opt_step)
         with local_minimum(40, max_beta, opt_step) as it:
             for beta in it:
                 cost = f(beta=beta)
@@ -657,7 +658,10 @@ class MATZOV:
             for k_enum in early_abort_range(0, params.n, 10):
                 for k_fft in early_abort_range(0, params.n - k_enum[0], 10):
                     precision = 1
-                    max_beta = max(min(params.m - k_enum[0] - k_fft[0], max_beta_global), 40 + precision)
+                    # β is bounded by the lattice dimension used in ``cost``, d = m + k_lat, where
+                    # k_lat = n - k_enum - k_fft and ``cost`` uses m = n samples.
+                    k_lat = params.n - k_enum[0] - k_fft[0]
+                    max_beta = max(min(params.n + k_lat, max_beta_global), 40 + precision)
                     with local_minimum(40, max_beta, precision=precision, log_level=log_level + 4) as it:
                         for beta in it:
                             cost = self.cost(

@@ -332,6 +332,52 @@ class CenteredBinomial(NoiseDistribution):
         return ceil(RR(fraction) * (b - a + 1)**len(self))
 
 
+class Kaiburr(NoiseDistribution):
+    """
+    The Kaiburr noise distribution f(t) on {-2, …, 2} with
+    Pr[0] = 1/2 - 2^(1-t), Pr[±1] = 1/4, Pr[±2] = 2^-t,
+    for t geq 3. For t = 4 this is the centered binomial distribution.
+
+    EXAMPLE:
+        >>> from estimator import *
+        >>> ND.Kaiburr(4)
+        D(σ=1.00)
+        >>> a, b = ND.Kaiburr(4), ND.CenteredBinomial(2)
+        >>> (a.stddev, a._density, a.bounds) == (b.stddev, b._density, b.bounds)
+        True
+        >>> ND.Kaiburr(8)._density
+        65/128
+    """
+    def __init__(self, t, n=None):
+        if t < 3:
+            raise ValueError(f"f(t) is a distribution only for t ≥ 3, got t={t}.")
+        p2 = QQ(2) ** (-t)
+        p1 = QQ(1) / 4
+        p0 = 1 - 2 * p1 - 2 * p2
+        super().__init__(
+            n=n,
+            mean=0,
+            stddev=RR(sqrt(2 * p1 + 2 * 4 * p2)),
+            bounds=(-2, 2),
+            _density=1 - p0,
+            is_Gaussian_like=True,
+        )
+
+    def support_size(self, fraction=1.0):
+        """
+        Compute the size of the support covering the probability given as fraction.
+        Modeled on ``CenteredBinomial.support_size``.
+        EXAMPLE::
+            >>> from estimator import *
+            >>> ND.Kaiburr(6, 10).support_size()
+            9765625
+            >>> ND.Kaiburr(6, 10).support_size(0.99) == ND.CenteredBinomial(2, 10).support_size(0.99)
+            True
+        """
+        a, b = self.bounds
+        return ceil(RR(fraction) * (b - a + 1)**len(self))
+
+
 class Uniform(NoiseDistribution):
     """
     Uniform distribution ∈ ``ZZ ∩ [a, b]``, endpoints inclusive.
