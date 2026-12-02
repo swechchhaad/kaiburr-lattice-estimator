@@ -27,11 +27,11 @@ or, for a single parameter set:
 | arora-gb        | ∞        | ∞           | ∞           | ∞           |
 | bkw             | 241.1    | no result   | no result   | no result   |
 | usvp            | 166.4    | 494.0       | 1275.5      | 1701.0      |
-| bdd             | **162.9**| 488.7       | **1268.9**  | **1694.3**  |
+| bdd             | **162.9**| 488.7       | 1268.9      | 1694.3      |
 | bdd_hybrid      | 162.9    | 488.7       | 1268.9      | 1694.3      |
-| bdd_mitm_hybrid | 349.6    | 883.0       | 2411.1      | 3265.2      |
-| dual            | 173.0    | 519.8       | 1400.8      | error       |
-| dual_hybrid     | 170.1    | **467.3**   | 1458.3      | 2120.4      |
+| bdd_mitm_hybrid | 349.6    | 929.4       | 2357.2      | 3114.5      |
+| dual            | 173.0    | 519.8       | 1343.1      | 1790.9      |
+| dual_hybrid     | 170.1    | **467.3**   | **1193.9**  | **1593.6**  |
 
 Bold marks the cheapest attack for each set. For Frodo976 and Frodo1344 (Table 4), the cheapest attacks
 cost 2^225.2 and 2^281.7.
